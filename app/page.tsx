@@ -2,6 +2,14 @@ import Image from "next/image";
 import { Button } from "@/components/button";
 import { getAppHref, site } from "@/site.config";
 
+function PlayIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+    </svg>
+  );
+}
+
 const features = [
   { icon: "⚡", title: "Bill in seconds", body: "Tap items on a grid or list, search by item number, scan barcodes, sell loose items by kg, hold a bill and serve the next customer." },
   { icon: "🖨️", title: "Thermal printing", body: "2\", 3\", 4\" or any custom roll, Bluetooth and Wi-Fi printers. Tamil, Hindi and emoji print properly. Token numbers for food counters." },
@@ -88,7 +96,11 @@ export default function Home() {
               <Button href={getAppHref} variant="gold">
                 {onPlay ? "Get it on Google Play — free" : <>Get the app — it&rsquo;s free</>}
               </Button>
-              <Button href="/#features" variant="outline">
+              <Button href="/#video" variant="outline">
+                <PlayIcon className="h-4 w-4 text-[#FF0000]" />
+                Watch the video
+              </Button>
+              <Button href="/#features" variant="ghost">
                 See features
               </Button>
             </div>
@@ -154,6 +166,25 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="text-3xl font-bold tracking-tight text-ink">See it in action</h2>
           <p className="mt-3 max-w-2xl text-ink-soft">A real day at a kirana counter — from the first bill to the profit report.</p>
+          <div id="video" className="mt-8 scroll-mt-24">
+            <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-ink/10 bg-ink shadow-sm">
+              <iframe
+                className="aspect-video w-full"
+                src={`https://www.youtube-nocookie.com/embed/${site.introVideoId}?rel=0`}
+                title={`Watch how ${site.name} works`}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            <p className="mt-3 text-center text-sm text-ink-soft">
+              Watch how {site.name} works — billing, printing and WhatsApp bills, no ads, works offline.{" "}
+              <a href={site.introVideoUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-600 hover:underline">
+                Open on YouTube
+              </a>
+            </p>
+          </div>
           <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4">
             {screens.map((sc) => (
               <Image

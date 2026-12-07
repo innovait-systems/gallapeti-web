@@ -125,6 +125,13 @@ export default function PrivacyPage() {
         phone unless you turn those features on.
       </p>
 
+      <h2>Our website</h2>
+      <p>
+        This website has no advertising, analytics or tracking tools. The home page shows our introduction video from YouTube
+        in YouTube&rsquo;s privacy-enhanced mode (youtube-nocookie.com): the player loads from YouTube when you scroll to it,
+        and YouTube may set cookies only when you play the video, under Google&rsquo;s privacy policy.
+      </p>
+
       <h2>Children</h2>
       <p>{site.name} is a business app intended for adults (18+) and is not directed to children.</p>
 

@@ -18,9 +18,12 @@ export const site = {
   androidPackage: "com.innovait.gallapeti",
   // Live on Google Play since October 2026. Empty → the site falls back to "request early access".
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.innovait.gallapeti",
+  // Short intro video on our YouTube channel, embedded on the home page in privacy-enhanced mode.
+  introVideoId: "p9cHXHbzd0M",
+  introVideoUrl: "https://www.youtube.com/watch?v=p9cHXHbzd0M",
 
   locationLegal: "Chennai, Tamil Nadu, India",
-  lastUpdated: "23 November 2026",
+  lastUpdated: "7 December 2026",
 
   // Google Play subscriptions. Keep in step with the base plans in Play Console
   // (galla_growth = Growth, galla_pro = Pro).
