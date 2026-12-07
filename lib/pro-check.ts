@@ -10,7 +10,7 @@ import { createHash, createSign, sign as signData } from "node:crypto";
 
 export const PACKAGE = "com.innovait.gallapeti";
 /** Play subscription products -> plan. galla_pro was the only product before Growth existed. */
-export const PRODUCTS = { galla_growth: "growth", galla_pro: "pro" } as const;
+export const PRODUCTS = { galla_growth: "growth", galla_pro: "pro", galla_pro_plus: "proPlus" } as const;
 export type Tier = (typeof PRODUCTS)[keyof typeof PRODUCTS];
 const tierOf = (productId: string | undefined): Tier | null =>
   productId && Object.prototype.hasOwnProperty.call(PRODUCTS, productId) ? PRODUCTS[productId as keyof typeof PRODUCTS] : null;
@@ -77,7 +77,9 @@ export function checkSubscription(sub: unknown, now: number): SubscriptionResult
   if (!LIVE_STATES.has(s.subscriptionState ?? "")) return { pro: false, reason: "expired" };
   const live = ours.filter((l) => (Date.parse(l.expiryTime ?? "") || 0) > now);
   if (!live.length) return { pro: false, reason: "expired" };
-  const tier: Tier = live.some((l) => tierOf(l.productId) === "pro") ? "pro" : "growth";
+  // The highest plan among the live line items (Pro Plus > Pro > Growth).
+  const rank = (t: Tier | null) => (t === "proPlus" ? 3 : t === "pro" ? 2 : t === "growth" ? 1 : 0);
+  const tier = live.map((l) => tierOf(l.productId)!).reduce((best, t) => (rank(t) > rank(best) ? t : best), "growth" as Tier);
   const until = Math.max(...live.filter((l) => tierOf(l.productId) === tier).map((l) => Date.parse(l.expiryTime ?? "") || 0));
   return { pro: true, tier, until };
 }

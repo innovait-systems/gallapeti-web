@@ -25,14 +25,19 @@ export const site = {
   // Google Play subscriptions. Keep in step with the base plans in Play Console
   // (galla_growth = Growth, galla_pro = Pro).
   growthPlans: [
-    { label: "Monthly", price: 119, period: "month" },
-    { label: "Quarterly", price: 299, period: "3 months" },
-    { label: "Yearly", price: 999, period: "year" },
+    { label: "Monthly", price: 149, period: "month" },
+    { label: "Quarterly", price: 399, period: "3 months" },
+    { label: "Yearly", price: 1299, period: "year" },
   ],
   proPlans: [
-    { label: "Monthly", price: 199, period: "month" },
-    { label: "Quarterly", price: 499, period: "3 months" },
-    { label: "Yearly", price: 1799, period: "year" },
+    { label: "Monthly", price: 299, period: "month" },
+    { label: "Quarterly", price: 799, period: "3 months" },
+    { label: "Yearly", price: 2499, period: "year" },
+  ],
+  proPlusPlans: [
+    { label: "Monthly", price: 999, period: "month" },
+    { label: "Quarterly", price: 2699, period: "3 months" },
+    { label: "Yearly", price: 7999, period: "year" },
   ],
 } as const;
 
