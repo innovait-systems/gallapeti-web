@@ -283,7 +283,14 @@ export default function Home() {
               ],
             },
           ].map((tier) => {
-            const yearly = tier.plans.find((p) => p.period === "year") ?? tier.plans[tier.plans.length - 1]!;
+            // Lowest first: the monthly price leads, then the longer plans with what they save.
+            const [first, ...rest] = tier.plans;
+            const monthly = tier.plans.find((p) => p.period === "month");
+            const months = (period: string) => (period === "year" ? 12 : period === "month" ? 1 : parseInt(period, 10) || 0);
+            const save = (p: { price: number; period: string }) => {
+              const pct = monthly && months(p.period) > 1 ? Math.round((1 - p.price / (monthly.price * months(p.period))) * 100) : 0;
+              return pct > 0 ? ` (save ${pct}%)` : "";
+            };
             return (
               <div key={tier.name} className="rounded-2xl border border-ink/10 bg-gold-soft p-7">
                 <div className="flex items-center justify-between">
@@ -292,14 +299,11 @@ export default function Home() {
                 </div>
                 <p className="text-sm text-ink-soft">{tier.pitch}</p>
                 <p className="mt-2 text-3xl font-bold text-ink">
-                  ₹{yearly.price.toLocaleString("en-IN")}
-                  <span className="text-base font-medium text-ink-soft"> / year</span>
+                  ₹{first!.price.toLocaleString("en-IN")}
+                  <span className="text-base font-medium text-ink-soft"> / {first!.period}</span>
                 </p>
                 <p className="mt-1 text-sm text-ink-soft">
-                  {tier.plans
-                    .filter((p) => p !== yearly)
-                    .map((p) => `₹${p.price} / ${p.period}`)
-                    .join(" · ")}
+                  {rest.map((p) => `₹${p.price.toLocaleString("en-IN")} / ${p.period}${save(p)}`).join(" · ")}
                 </p>
                 <p className="mt-4 text-sm font-medium text-ink">{tier.intro}</p>
                 <ul className="mt-2 space-y-2 text-[15px] text-ink-soft">
