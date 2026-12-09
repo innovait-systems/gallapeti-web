@@ -44,6 +44,20 @@ export default function SupportPage() {
         </div>
 
         <div className="mt-6 rounded-2xl border border-ink/10 bg-white p-7">
+          <h2 className="text-lg font-semibold text-ink">WhatsApp us</h2>
+          <p className="mt-2 text-[15px] text-ink-soft">
+            Message us on WhatsApp at{" "}
+            <a href={`https://wa.me/${site.supportWhatsApp}`} className="font-medium text-brand-600 underline">
+              {site.supportWhatsAppDisplay}
+            </a>
+            . Send a screenshot of the problem and we&rsquo;ll help you. In the app: <strong className="text-ink">Settings → Help &amp; guides → WhatsApp us</strong>.
+          </p>
+          <div className="mt-6">
+            <Button href={`https://wa.me/${site.supportWhatsApp}`}>WhatsApp support</Button>
+          </div>
+        </div>
+
+        <div className="mt-6 rounded-2xl border border-ink/10 bg-white p-7">
           <h2 className="text-lg font-semibold text-ink">Email us</h2>
           <p className="mt-2 text-[15px] text-ink-soft">
             Write to{" "}

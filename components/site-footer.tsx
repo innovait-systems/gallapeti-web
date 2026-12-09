@@ -19,6 +19,7 @@ const groups = [
       { label: "Help guides", href: site.helpUrl },
       { label: "Support", href: "/support" },
       { label: "Contact", href: `mailto:${site.supportEmail}` },
+      { label: "WhatsApp", href: `https://wa.me/${site.supportWhatsApp}` },
     ],
   },
   {

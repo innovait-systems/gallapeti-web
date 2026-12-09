@@ -11,6 +11,9 @@ export const site = {
 
   url: "https://gallapeti.innovait-systems.com",
   supportEmail: "gallapeti@innovait-systems.com",
+  // Support WhatsApp: digits for wa.me links, and how it is shown.
+  supportWhatsApp: "919176302970",
+  supportWhatsAppDisplay: "+91 91763 02970",
   // Step-by-step guides (separate Docusaurus site: gallapeti/docs).
   helpUrl: "https://help.gallapeti.innovait-systems.com",
 
