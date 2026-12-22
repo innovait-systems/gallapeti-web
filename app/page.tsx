@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/button";
 import { ComparePlans } from "@/components/compare-plans";
+import { FestiveOffer } from "@/components/festive-offer";
 import { getAppHref, site } from "@/site.config";
 
 function PlayIcon({ className = "" }: { className?: string }) {
@@ -221,6 +222,7 @@ export default function Home() {
       {/* Pricing */}
       <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16">
         <h2 className="text-3xl font-bold tracking-tight text-ink">Free forever. Growth and Pro when you need more.</h2>
+        <FestiveOffer />
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-2xl border-2 border-brand-600 bg-white p-7">
             <h3 className="text-xl font-bold text-ink">Free</h3>

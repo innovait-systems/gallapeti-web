@@ -45,6 +45,18 @@ export const site = {
     { label: "Quarterly", price: 2699, period: "3 months" },
     { label: "Yearly", price: 7999, period: "year" },
   ],
+  // Festive offer on the yearly plans: Play Console offer "festive-2026" on each yearly base plan,
+  // first year only. The banner hides itself after `ends`; remove this block once it has ended.
+  festiveOffer: {
+    title: "Christmas, New Year & Pongal offer",
+    ends: "2027-01-15T18:29:00Z", // 15 Jan 2027, 11:59 PM IST, same as Play Console
+    endsLabel: "15 January",
+    prices: [
+      { plan: "Growth", offer: 999, normal: 1299 },
+      { plan: "Pro", offer: 1999, normal: 2499 },
+      { plan: "Pro Plus", offer: 6399, normal: 7999 },
+    ],
+  },
 } as const;
 
 /** Where every "Get the app" button goes: straight to Google Play once the listing is live. */
