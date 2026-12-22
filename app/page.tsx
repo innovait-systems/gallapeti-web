@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/button";
+import { ComparePlans } from "@/components/compare-plans";
 import { getAppHref, site } from "@/site.config";
 
 function PlayIcon({ className = "" }: { className?: string }) {
@@ -321,6 +322,7 @@ export default function Home() {
             );
           })}
         </div>
+        <ComparePlans />
         <p className="mt-6 text-[15px] text-ink-soft">
           <strong className="text-ink">Try all of Pro free for 14 days</strong> &mdash; no payment, no card. Then choose Growth or
           Pro in the app (Settings → Plan) through Google Play. Cancel anytime. <strong className="text-ink">Business</strong>{" "}
