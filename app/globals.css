@@ -45,3 +45,15 @@ body {
     radial-gradient(60rem 36rem at 85% -10%, #fff4d6, transparent 60%),
     radial-gradient(50rem 30rem at 0% 0%, #e8f8f3, transparent 55%);
 }
+
+/* Temporary: festive fairy lights (components/festive-offer.tsx). Remove after 15 Jan 2027. */
+.festive-bulb {
+  box-shadow: 0 0 6px 1px currentColor;
+  animation: festive-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes festive-twinkle {
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-bulb { animation: none; }
+}

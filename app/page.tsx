@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/button";
 import { ComparePlans } from "@/components/compare-plans";
-import { FestiveOffer } from "@/components/festive-offer";
+import { FestiveHeroBadge, FestiveLights, FestiveOffer } from "@/components/festive-offer";
 import { getAppHref, site } from "@/site.config";
 
 function PlayIcon({ className = "" }: { className?: string }) {
@@ -80,7 +80,8 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-glow">
+      <section className="bg-glow relative">
+        <FestiveLights />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
           <div>
             <p className="inline-flex rounded-full bg-gold-soft px-3 py-1 text-xs font-semibold text-ink">
@@ -106,6 +107,7 @@ export default function Home() {
                 See features
               </Button>
             </div>
+            <FestiveHeroBadge />
           </div>
           <div className="flex justify-center">
             <Image src="/logo-full.png" alt={`${site.name} — ${site.slogan}`} width={1570} height={421} className="h-auto w-full max-w-lg" priority />
